@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="pietry.css">
+    <link rel="stylesheet" href="style.css" />
+    <title>Pietry</title>
+</head>
+
+<body>
+    <div class="content">
+        <div>
+            <img alt="Pietry logo" height="26" src="./PIETRY_LOGO.svg"/>
+            <p class="text">Pietry is a lightweight, zero-dependency JavaScript library designed exclusively for generating highly customizable pie charts using the power of CSS Conic Gradients.</p>
+        </div>
+        <a href="./Documentation.html" title="Documentation">Documentation</a>
+        <div class="example-chart">
+            <div id="chart-dummy">
+                <div class="pietry-chart-border">
+                    <div class="pietry-chart-content">
+                    </div>
+                </div>
+            </div>
+            <div id="chart-breakdown" class="chart-breakdown">
+            </div>
+            <div class="chart-item" id="tmpl-chart-item" style="display: none;">
+                <div class="chart-item-indicator"></div>
+                <div class="chart-item-name"></div>
+            </div>
+        </div>
+        <div class="example-chart">
+            <div id="chart-dummy-2">
+                <div class="pietry-chart-border">
+                    <div class="pietry-chart-content">
+                    </div>
+                </div>
+            </div>
+            <div id="chart-breakdown-2" class="chart-breakdown">
+            </div>
+            <div class="chart-item" id="tmpl-chart-item" style="display: none;">
+                <div class="chart-item-indicator"></div>
+                <div class="chart-item-name"></div>
+            </div>
+        </div>
+        <p class="text">Pietry.js is licensed under the MIT License</p>
+    </div>
+    <script src="./pietry.js"></script>
+    <script src="./index.js"></script>
+</body>
+
+</html>

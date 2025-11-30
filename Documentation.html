@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css" />
+    <title>Documentation | Pietry</title>
+</head>
+
+<body>
+    <div class="content">
+        <div>
+            <img alt="Pietry logo" height="26" src="./PIETRY_LOGO.svg" />
+        </div>
+        <a href="./Index.html" title="home">Back to home</a>
+        <h3>Getting Started</h3>
+        <p class="text">Please refer to the <a href="./index.js" target="_blank" title="index">index.js</a> file in this
+            solution for real life examples.</p>
+        <ol>
+            <li>Download and add the <a href="./pietry.css" title="pietry.css">pietry.css</a> and <a href="./pietry.js" title="pietry.js">pietry.js</a> files to your website.</li>
+            <li>Ensure that the required elements are available on the page. These elements are required for each chart.
+                <br>
+                <textarea rows="4" readonly>
+<.pietry-chart-border>
+    <.pietry-chart-content>
+    </.pietry-chart-content>
+</.pietry-chart-border>
+                </textarea>
+                The above example lacks clear elements and only includes the opening and closing brackets along with the class required. 
+                Please use the specified class names as they are used when creating the chart.
+            </li>
+            <li>Setup the config object. You can create a copy for the base config with the following: <br />
+                <code>
+                    const config = { ...PietryConfig }
+                </code>
+            </li>
+            <li>Once you have created the config object and updated all the fields as required, you can create an
+                instance of the Pietry class. <br />
+                <code>
+                const pietry = new Pietry(config);
+            </code>
+            </li>
+            <li>To display the chart, call the 'display' method. <br />
+                <code>pierty.display();</code>
+                <br/>
+                You can also chain the 'display' method when creating a new instance. <br />
+                <br>
+                <code>
+                    const pietry = new Pietry(config).display();
+                </code>
+            </li>
+        </ol>
+        <p class="text">With that your chart should be rendered. If it does not render, be sure to check your console for any warninsgs or errors</p>
+        <h3>How the config object works</h3>
+        <ul>
+            <li><b>color:</b> Styles the text color of the content inside the pie chart if any is provided.</li>
+            <li><b>element:</b> Represents a string element selector of where the chart will be rendered when the
+                'display' method is called.</li>
+            <li><b>list:</b> A list of data/chart items that are used to create the chart. This is a list of the
+                'PietryListItem' object.</li>
+            <li><b>borderWidth:</b> Is a numeric value that is used as a border for the pie chart should there be any
+                content provided in the chart. This is not required if there is no content specified for the pie chart.
+            </li>
+            <li><b>measurementUnit: </b> Represents what unit of measurement to use when applying styles. Eg <i>px</i>,
+                <i>rem</i>,<i>em</i> etc
+            </li>
+            <li><b>size:</b> Specifies the size of the chart aligned with the specified measurement unit.</li>
+            <li><b>contentBackgroundColor:</b> Styles the background color of the content should there be any provided.
+            </li>
+            <li><b>contentHTML: </b> Represents what content should appear in the pie chart.</li>
+        </ul>
+    </div>
+</body>
+
+</html>
