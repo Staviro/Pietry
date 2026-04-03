@@ -1,53 +1,502 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="pietry.css">
-    <link rel="stylesheet" href="style.css" />
-    <title>Pietry</title>
+    <title>Pietry | Lightweight CSS Conic Gradient Charts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #510BA6;
+            --secondary: #0B68A6;
+            --accent: #0BA613;
+            --bg: #FFFFFF;
+            --text: #333333;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+        }
+
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .bg-primary {
+            background-color: var(--primary);
+        }
+
+        .border-primary {
+            border-color: var(--primary);
+        }
+
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Library CSS Embedded */
+        .pietry-chart {
+            position: relative;
+            display: inline-block;
+        }
+
+        .pietry-chart-border {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3;
+        }
+
+        .pietry-chart-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            z-index: 4;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        pre {
+            background: #1e1e1e;
+            color: #dcdcdc;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.5;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .chart-item-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            margin-right: 8px;
+        }
+
+        /* Mobile Menu Transitions */
+        #mobile-menu {
+            transition: all 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        #mobile-menu.active {
+            max-height: 400px;
+            opacity: 1;
+            padding-bottom: 1rem;
+        }
+    </style>
 </head>
 
-<body>
-    <div class="content">
-        <div>
-            <img alt="Pietry logo" height="26" src="./PIETRY_LOGO.svg"/>
-            <p class="text">Pietry is a lightweight, zero-dependency JavaScript library designed exclusively for generating highly customizable pie charts using the power of CSS Conic Gradients.</p>
-        </div>
-        <a href="./Documentation.html" title="Documentation">Documentation</a>
-        <div class="example-chart">
-            <div id="chart-dummy">
-                <div class="pietry-chart-border">
-                    <div class="pietry-chart-content">
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-gray-100 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                        <div class="w-4 h-4 border-2 border-white rounded-full border-t-transparent animate-spin"></div>
                     </div>
+                    <span class="text-2xl font-bold tracking-tight text-primary">Pietry</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link font-medium">Home</a>
+                    <a href="#docs" class="nav-link font-medium">Documentation</a>
+                    <a href="https://github.com/Staviro/Pietry" target="_blank"
+                        class="nav-link font-medium text-secondary">GitHub</a>
+                    <a href="mailto:info@iomushub.co.za" class="nav-link font-medium">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-gray-600 hover:text-primary focus:outline-none p-2">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
                 </div>
             </div>
-            <div id="chart-breakdown" class="chart-breakdown">
-            </div>
-            <div class="chart-item" id="tmpl-chart-item" style="display: none;">
-                <div class="chart-item-indicator"></div>
-                <div class="chart-item-name"></div>
-            </div>
-        </div>
-        <div class="example-chart">
-            <div id="chart-dummy-2">
-                <div class="pietry-chart-border">
-                    <div class="pietry-chart-content">
-                    </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="md:hidden">
+                <div class="flex flex-col space-y-4 pt-2">
+                    <a href="#home" class="mobile-nav-link px-2 py-1 font-medium hover:text-primary transition">Home</a>
+                    <a href="#docs"
+                        class="mobile-nav-link px-2 py-1 font-medium hover:text-primary transition">Documentation</a>
+                    <a href="https://github.com/Staviro/Pietry" target="_blank"
+                        class="mobile-nav-link px-2 py-1 font-medium text-secondary hover:opacity-80 transition">GitHub</a>
+                    <a href="mailto:info@iomushub.co.za"
+                        class="mobile-nav-link px-2 py-1 font-medium hover:text-primary transition">Contact</a>
                 </div>
             </div>
-            <div id="chart-breakdown-2" class="chart-breakdown">
-            </div>
-            <div class="chart-item" id="tmpl-chart-item" style="display: none;">
-                <div class="chart-item-indicator"></div>
-                <div class="chart-item-name"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 mb-6">
+                Visual data, <span class="text-primary">refined.</span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-10">
+                A lightweight JavaScript library for creating customizable pie and donut charts using pure CSS Conic
+                Gradients. Zero dependencies. High performance.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#docs"
+                    class="px-8 py-4 bg-primary text-white rounded-lg font-bold hover:opacity-90 transition shadow-lg shadow-purple-200">
+                    Get Started
+                </a>
+                <a href="#examples"
+                    class="px-8 py-4 border-2 border-gray-200 text-gray-700 rounded-lg font-bold hover:bg-gray-50 transition">
+                    View Gallery
+                </a>
             </div>
         </div>
-        <p class="text">Pietry.js is licensed under the MIT License</p>
-    </div>
-    <script src="./pietry.js"></script>
-    <script src="./index.js"></script>
+    </section>
+
+    <!-- Live Quick Preview -->
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+            <div id="hero-chart-container"
+                class="flex justify-center bg-white p-12 rounded-3xl shadow-sm border border-gray-100">
+                <div id="hero-chart"></div>
+            </div>
+            <div>
+                <h2 class="text-3xl font-bold mb-4">Native CSS Rendering</h2>
+                <p class="text-gray-600 mb-6">
+                    Pietry doesn't use Canvas or SVG. It leverages the browser's native rendering engine via
+                    <code>conic-gradient</code>, ensuring your charts are crisp on any resolution and lightweight on the
+                    DOM.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-accent"></div>
+                        <span>Under 2KB Minified</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-accent"></div>
+                        <span>Fully Accessible (ARIA labels)</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-accent"></div>
+                        <span>Customizable Border & Content</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation -->
+    <section id="docs" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-8 border-b pb-4">Documentation</h2>
+
+            <h3 class="text-2xl font-bold mb-4 mt-12">Installation</h3>
+            <p class="mb-4">Include the Pietry files in your project. You need both the JavaScript logic and the basic
+                structural CSS.</p>
+            <pre><code>&lt;link rel="stylesheet" href="pietry.css"&gt;
+&lt;script src="pietry.js"&gt;&lt;/script&gt;</code></pre>
+
+            <h3 class="text-2xl font-bold mb-4 mt-12">Basic Usage</h3>
+            <p class="mb-4">Define your data array and initialize the class with a configuration object.</p>
+            <pre><code>const data = [
+  { name: "Development", percentage: 60, color: "#510BA6" },
+  { name: "Design", percentage: 40, color: "#0B68A6" }
+];
+
+new Pietry({
+  element: "my-chart-id",
+  size: 200,
+  borderWidth: 20,
+  list: data
+}).display();</code></pre>
+
+            <h3 class="text-2xl font-bold mb-4 mt-12">Configuration Options</h3>
+            <div class="overflow-x-auto border border-gray-100 rounded-lg mb-8">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-4 border-b">Property</th>
+                            <th class="p-4 border-b">Type</th>
+                            <th class="p-4 border-b">Default</th>
+                            <th class="p-4 border-b">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr>
+                            <td class="p-4 font-mono text-sm">element</td>
+                            <td class="p-4 text-sm text-blue-600">string</td>
+                            <td class="p-4 text-sm">-</td>
+                            <td class="p-4 text-sm">Required. The ID of the container element.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-mono text-sm">list</td>
+                            <td class="p-4 text-sm text-blue-600">Array</td>
+                            <td class="p-4 text-sm">-</td>
+                            <td class="p-4 text-sm">Array of objects with <code>name</code>, <code>percentage</code>,
+                                and <code>color</code>.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-mono text-sm">size</td>
+                            <td class="p-4 text-sm text-blue-600">number</td>
+                            <td class="p-4 text-sm">0</td>
+                            <td class="p-4 text-sm">Outer diameter of the chart.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-mono text-sm">borderWidth</td>
+                            <td class="p-4 text-sm text-blue-600">number</td>
+                            <td class="p-4 text-sm">0</td>
+                            <td class="p-4 text-sm">Thickness of the chart segments. Set to half of size for a full pie.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-mono text-sm">contentHTML</td>
+                            <td class="p-4 text-sm text-blue-600">string</td>
+                            <td class="p-4 text-sm">""</td>
+                            <td class="p-4 text-sm">HTML content to display in the center (Donut hole).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples -->
+    <section id="examples" class="py-20 bg-gray-50 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Examples Gallery</h2>
+                <p class="text-gray-600">See how flexible Pietry can be with a few lines of configuration.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Example 1: Donut Chart -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 flex flex-col items-center">
+                    <h4 class="text-xl font-bold mb-6">Software Lifecycle (Donut)</h4>
+                    <div id="chart-example-1" class="mb-8"></div>
+                    <div id="legend-1" class="w-full space-y-2"></div>
+                </div>
+
+                <!-- Example 2: Simple Pie -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 flex flex-col items-center">
+                    <h4 class="text-xl font-bold mb-6">User Activity (Full Pie)</h4>
+                    <div id="chart-example-2" class="mb-8"></div>
+                    <div id="legend-2" class="w-full space-y-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <div class="w-6 h-6 bg-primary rounded-full"></div>
+                <span class="font-bold text-lg">Pietry</span>
+            </div>
+            <p class="text-gray-500 text-sm mb-2">Created by Joseph Morukhuladi</p>
+            <p class="text-gray-400 text-xs">Licensed under MIT License • v1.0.0</p>
+        </div>
+    </footer>
+
+    <!-- Templates for Render Helpers -->
+    <template id="tmpl-chart-item">
+        <div class="flex items-center text-sm text-gray-600">
+            <div class="chart-item-indicator"></div>
+            <span class="chart-item-name"></span>
+        </div>
+    </template>
+
+    <!-- Library Script (pietry.js) -->
+    <script>
+        "use strict"
+
+        class Pietry {
+            constructor(config) {
+                if (!config || !config.element) {
+                    throw new Error("Pietry: Missing required configuration.")
+                }
+
+                this.config = {
+                    measurementUnit: "px",
+                    ...config
+                }
+            }
+
+            display() {
+                try {
+                    const container = document.getElementById(this.config.element)
+                    if (!container)
+                        throw new Error(`Pietry: Target #${this.config.element} not found.`)
+
+                    container.innerHTML = ""
+                    container.classList.add("pietry-chart")
+                    container.setAttribute("role", "img")
+                    container.setAttribute("aria-label", this._generateAriaLabel())
+
+                    const m = this.config.measurementUnit
+                    const ccSize = this.config.size - (this.config.borderWidth * 2)
+
+                    const chartBorder = document.createElement("div")
+                    chartBorder.classList.add("pietry-chart-border")
+
+                    Object.assign(chartBorder.style, {
+                        width: `${this.config.size}${m}`,
+                        height: `${this.config.size}${m}`,
+                        borderRadius: "50%",
+                        background: `conic-gradient(from 0deg, ${this._createConicGradient()})`
+                    })
+
+                    const chartContent = document.createElement("div")
+                    chartContent.classList.add("pietry-chart-content")
+
+                    Object.assign(chartContent.style, {
+                        width: `${ccSize}${m}`,
+                        height: `${ccSize}${m}`,
+                        borderRadius: "50%",
+                        backgroundColor: this.config.contentBackgroundColor || 'white'
+                    })
+
+                    if (this.config.contentHTML) {
+                        chartContent.innerHTML = this.config.contentHTML
+                    }
+
+                    chartBorder.appendChild(chartContent)
+                    container.appendChild(chartBorder)
+                } catch (error) {
+                    console.error("Pietry Runtime Error:", error.message)
+                }
+            }
+
+            _createConicGradient() {
+                let startAt = 0
+                return this.config.list
+                    .map((item) => {
+                        const perc = parseFloat(item.percentage) || 0
+                        const endAt = startAt + perc
+                        const segment = `${item.color} ${startAt}% ${endAt}%`
+                        startAt = endAt
+                        return segment
+                    })
+                    .join(", ")
+            }
+
+            _generateAriaLabel() {
+                const summary = this.config.list
+                    .map((item) => `${item.name}: ${item.percentage}%`)
+                    .join(", ")
+                return `Pie chart. Data breakdown: ${summary}`
+            }
+        }
+
+        // Implementation Script (Logic from index.js)
+        const data1 = [
+            { name: "Feature Development", percentage: 45, color: "#4CAF50" },
+            { name: "Bug Fixes", percentage: 20, color: "#F44336" },
+            { name: "Refactoring", percentage: 15, color: "#2196F3" },
+            { name: "Planning", percentage: 10, color: "#FFEB3B" },
+            { name: "Documentation", percentage: 10, color: "#9C27B0" }
+        ];
+
+        const data2 = [
+            { name: "Social Media", percentage: 35, color: "#FFC107" },
+            { name: "Productivity", percentage: 25, color: "#00BCD4" },
+            { name: "Gaming", percentage: 18, color: "#E91E63" },
+            { name: "Streaming", percentage: 15, color: "#8BC34A" },
+            { name: "Other", percentage: 7, color: "#607D8B" }
+        ];
+
+        const render = {
+            chartItems(data, containerId) {
+                const el = document.getElementById(containerId);
+                if (!el) return;
+                const template = document.getElementById("tmpl-chart-item");
+
+                data.forEach(item => {
+                    const clone = template.content.cloneNode(true);
+                    clone.querySelector(".chart-item-indicator").style.backgroundColor = item.color;
+                    clone.querySelector(".chart-item-name").innerText = `${item.name} (${item.percentage}%)`;
+                    el.appendChild(clone);
+                });
+            }
+        };
+
+        window.onload = () => {
+            // Navigation Logic
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            const toggleMenu = () => {
+                const isActive = mobileMenu.classList.toggle('active');
+                if (isActive) {
+                    menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12'); // X icon
+                } else {
+                    menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16'); // Hamburger icon
+                }
+            };
+
+            menuToggle.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            }));
+
+            // Hero Chart
+            new Pietry({
+                element: "hero-chart",
+                size: 240,
+                borderWidth: 40,
+                contentHTML: "PIETRY",
+                contentBackgroundColor: "#FFFFFF",
+                list: data1
+            }).display();
+
+            // Example 1
+            new Pietry({
+                element: "chart-example-1",
+                size: 160,
+                borderWidth: 20,
+                contentHTML: "Stats",
+                list: data1
+            }).display();
+            render.chartItems(data1, "legend-1");
+
+            // Example 2
+            new Pietry({
+                element: "chart-example-2",
+                size: 160,
+                borderWidth: 80, // Full Pie effect
+                list: data2
+            }).display();
+            render.chartItems(data2, "legend-2");
+        };
+    </script>
 </body>
 
 </html>

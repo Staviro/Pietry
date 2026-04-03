@@ -1,0 +1,25 @@
+/**
+ * Pietry.js Version 1.0.0
+ * (c) 2026 Joseph Morukhuladi. All rights reserved.
+ * License: MIT
+ */
+
+.pietry-chart {
+	position: relative;
+}
+
+.pietry-chart-border {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 3;
+}
+
+.pietry-chart-content {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	z-index: 4;
+	text-align: center;
+}
